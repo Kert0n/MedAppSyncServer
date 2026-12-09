@@ -1,0 +1,28 @@
+# Build outputs
+build/
+target/
+out/
+docs/build/
+docs/**/*.pdf
+
+# Gradle / Maven
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+
+# Secrets & local config
+.env
+*.pem
+*.key
+secrets/
+application-prod.properties
+application-prod.yml
