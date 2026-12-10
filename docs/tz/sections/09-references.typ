@@ -13,4 +13,17 @@
 11. ГОСТ 19.505-79. Руководство оператора. Требования к содержанию и оформлению \// Единая система программной документации. — М.: ИПК Издательство стандартов, 2001.
 12. ГОСТ 19.603-78. Общие правила внесения изменений \// Единая система программной документации. — М.: ИПК Издательство стандартов, 2001.
 13. ГОСТ 19.604-78. Правила внесения изменений в программные документы, выполненные печатным способом \// Единая система программной документации. — М.: ИПК Издательство стандартов, 2001.
-14. Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных».
+14. Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных» (с изм. и доп.).
+15. Taylor D., Wu T., Mavrogiannopoulos N., Perrin T. RFC 5054: Using the Secure Remote Password (SRP) Protocol for TLS Authentication. — IETF, 2007.
+16. Dworkin M. NIST Special Publication 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. — NIST, 2007.
+17. Nottingham M., Wilde E., Dalal S. RFC 9457: Problem Details for HTTP APIs. — IETF, 2023.
+18. OpenAPI Specification, Version 3.1.0 [Электронный ресурс] \// OpenAPI Initiative. — URL: https://spec.openapis.org/oas/v3.1.0 (дата обращения: 01.12.2026).
+19. Achterbosch M. A. [и др.]. Clinical and economic consequences of medication nonadherence: a review of systematic reviews \// Frontiers in Pharmacology. — 2025. — Т. 16. — URL: https://doi.org/10.3389/fphar.2025.1570359 (дата обращения: 30.09.2026).
+20. Лекарства и медикаменты : опрос / Фонд «Общественное мнение». — 2023. — URL: https://fom.ru/Zdorove-i-sport/14863 (дата обращения: 30.09.2026).
+21. Почему люди продолжают приём лекарства после истечения его срока годности / Фармвестник ; по данным агентства MRF. — 2025. — URL: https://pharmvestnik.ru (дата обращения: 30.09.2026).
+22. Домашняя аптечка (HomeMedkit-App) : исходный код (лицензия GPL-3.0) [Электронный ресурс]. — URL: https://github.com/pewaru-333/HomeMedkit-App (дата обращения: 10.12.2026).
+23. Аптечка. Учёт медикаментов : официальный сайт и карточки в магазинах приложений [Электронный ресурс]. — URL: https://myaidkit.decsoft.ru ; https://apps.apple.com/ru/app/id1565373036 ; https://play.google.com/store/apps/details?id=ru.decsoft.myaidkit ; https://www.rustore.ru/catalog/app/ru.decsoft.myaidkit (дата обращения: 10.12.2026).
+24. mojApteczka : официальный сайт, тарифы, описание функций и политика конфиденциальности [Электронный ресурс]. — URL: https://mojapteczka.pl ; https://mojapteczka.pl/pl/pricing ; https://mojapteczka.pl/pl/privacy ; https://mojapteczka.pl/pl/funkcje/rola-opiekuna ; https://mojapteczka.pl/pl/funkcje/podawanie-offline (дата обращения: 10.12.2026).
+25. Medisafe Pill & Med Reminder : политика конфиденциальности и карточка в Google Play [Электронный ресурс]. — URL: https://www.medisafe.com/privacy-policy/ ; https://play.google.com/store/apps/details?id=com.medisafe.android.client (дата обращения: 10.12.2026).
+26. Meds & Pill Reminder MyTherapy [Электронный ресурс] \// Google Play ; smartpatient GmbH. — URL: https://play.google.com/store/apps/details?id=eu.smartpatient.mytherapy ; https://www.smartpatient.eu (дата обращения: 10.12.2026).
+27. Волошин Н. MedApp : репозитории предыдущей версии проекта [Электронный ресурс]. — URL: https://github.com/Kert0n/MedApp ; https://github.com/Kert0n/MedApp-Server (дата обращения: 10.12.2026).

@@ -45,30 +45,14 @@
 
 #let approval-code(id) = document-code(id) + "-ЛУ"
 
-#let paragraph(body) = {
-  body
-}
-
 #let document-annotation(id) = if id == "tz" [
   Техническое задание — основной документ, устанавливающий набор требований и порядок создания программного продукта, в соответствии с которым выполняются разработка, тестирование и приёмка программы.
 
-  Настоящее Техническое задание на разработку программы «#project-name()» содержит следующие разделы: «Введение», «Основания для разработки», «Назначение разработки», «Требования к программе», «Требования к программной документации», «Технико-экономические показатели», «Стадии и этапы разработки», «Порядок контроля и приёмки», список использованной литературы и приложения [7].
+  Настоящее Техническое задание на разработку программы «#project-name()» содержит разделы: «Введение», «Основания для разработки», «Назначение разработки», «Требования к программе», «Требования к программной документации», «Технико-экономические показатели», «Стадии и этапы разработки», «Порядок контроля и приёмки», список использованной литературы и Приложение 1 [7].
 
-  В разделе «Введение» указаны наименование и краткая характеристика области применения программы.
+  В первых трёх разделах указаны наименование и область применения программы, основания для разработки, а также функциональное и эксплуатационное назначение создаваемого программного продукта. Раздел «Требования к программе» устанавливает требования к функциональным характеристикам, надёжности, условиям эксплуатации, составу и параметрам технических средств, информационной и программной совместимости, защите информации, маркировке, упаковке, транспортированию, хранению и специальные требования.
 
-  В разделе «Основания для разработки» указаны документы, на основании которых ведётся разработка, и наименование темы разработки.
-
-  В разделе «Назначение разработки» указаны функциональное и эксплуатационное назначение программного продукта.
-
-  Раздел «Требования к программе» содержит требования к функциональным характеристикам, надёжности, условиям эксплуатации, составу и параметрам технических средств, информационной и программной совместимости, защите информации, маркировке и упаковке, транспортированию и хранению, а также специальные требования.
-
-  Раздел «Требования к программной документации» определяет предварительный состав программной документации и специальные требования к ней.
-
-  Раздел «Технико-экономические показатели» описывает предполагаемую потребность, целевую аудиторию и преимущества разработки по сравнению с аналогами.
-
-  Раздел «Стадии и этапы разработки» содержит перечень стадий, этапов, содержания и сроков выполнения работ.
-
-  Раздел «Порядок контроля и приёмки» устанавливает виды испытаний и общие требования к приёмке работы.
+  Заключительные разделы определяют предварительный состав программной документации и требования к ней, предполагаемую потребность, целевую аудиторию и преимущества по сравнению с аналогами, перечень стадий, этапов и сроков выполнения работ в 2026–2027 учебном году, а также виды испытаний и общие требования к приёмке.
 
   Настоящий документ разработан в соответствии с требованиями:
   1. ГОСТ 19.101-77 [1]: Виды программ и программных документов.
@@ -79,7 +63,7 @@
   6. ГОСТ 19.106-78 [6]: Требования к программным документам, выполненным печатным способом.
   7. ГОСТ 19.201-78 [7]: Техническое задание. Требования к содержанию и оформлению.
 
-  Изменения к настоящему техническому заданию оформляются согласно ГОСТ 19.603-78 [12] и ГОСТ 19.604-78 [13].
+  Изменения к настоящему техническому заданию оформляются согласно ГОСТ 19.603-78 [12] и ГОСТ 19.604-78 [13]. Перед прочтением документа рекомендуется ознакомиться с терминологией, приведённой в Приложении 1.
 ] else if id == "pz" [
   Настоящий программный документ представляет собой пояснительную записку к программному проекту «#project-name()» и содержит разделы: «Введение», «Назначение и область применения», «Технические характеристики», «Ожидаемые технико-экономические показатели», список использованной литературы и приложения.
 
@@ -102,6 +86,7 @@
 
   let storage-table = {
     set text(size: 10pt)
+    set par(first-line-indent: 0pt, justify: false, leading: 0.45em, spacing: 0.45em)
     place(
       bottom + left,
       dx: 5mm,
@@ -112,7 +97,9 @@
         table(
           columns: (25mm, 35mm, 25mm, 25mm, 35mm),
           rows: (5mm, 7mm),
-          align: center,
+          align: center + horizon,
+          stroke: 0.5pt + black,
+          inset: 2pt,
           [Инв. № подл.], [Подп. и дата], [Взам. инв. №], [Инв. № дубл.], [Подп. и дата],
         ),
       ),
@@ -121,7 +108,7 @@
 
   let approval-page = {
     let top-banner = [
-      #set par(spacing: 0.45em, first-line-indent: 0pt)
+      #set par(spacing: 0.45em, leading: 0.5em, first-line-indent: 0pt)
 
       #text(weight: "bold")[
         #organization.header_lines.join(linebreak())
@@ -138,22 +125,26 @@
       align: center,
 
       [
+        #set par(first-line-indent: 0pt, leading: 0.6em)
         СОГЛАСОВАНО
 
         #supervisor.position
       ],
       [
+        #set par(first-line-indent: 0pt, leading: 0.6em)
         УТВЕРЖДАЮ
 
         #approver.position
       ],
 
       box[
+        #set par(first-line-indent: 0pt, leading: 0.6em)
         #un(13) #supervisor.name
 
         «#un(3)» #un(13) #doc-year г.
       ],
       [
+        #set par(first-line-indent: 0pt, leading: 0.6em)
         #un(13) #approver.name
 
         «#un(3)» #un(13) #doc-year г.
@@ -162,9 +153,9 @@
 
     let center-banner = [
       #set text(size: 14pt, weight: "bold")
-      #set par(spacing: 1.8em, first-line-indent: 0pt)
+      #set par(spacing: 1.6em, leading: 0.65em, first-line-indent: 0pt)
 
-      #par(spacing: 0.65em, project.name)
+      #par(spacing: 0.65em, upper(project.name))
 
       #doc-title
 
@@ -174,9 +165,9 @@
     ]
 
     let student-info = align(right)[
-      #set par(spacing: 0.9em, first-line-indent: 0pt)
+      #set par(spacing: 0.85em, leading: 0.6em, first-line-indent: 0pt)
 
-      Исполнитель:
+      Исполнитель
 
       студент группы #student.group
 
@@ -191,6 +182,7 @@
     ]
 
     page(
+      paper: "a4",
       header: none,
       footer: none,
       margin: (left: 20mm, right: 10mm, top: 20mm, bottom: 15mm),
@@ -214,18 +206,18 @@
   let title-page = {
     let top-banner = [
       #set align(left)
-      #set par(spacing: 1.5em, first-line-indent: 0pt)
+      #set par(spacing: 1.5em, leading: 0.6em, first-line-indent: 0pt)
 
-      УТВЕРЖДЁН
+      УТВЕРЖДЕН
 
       #approval-page-code
     ]
 
     let center-banner = [
       #set text(size: 14pt, weight: "bold")
-      #set par(spacing: 1.8em, first-line-indent: 0pt)
+      #set par(spacing: 1.6em, leading: 0.65em, first-line-indent: 0pt)
 
-      #par(spacing: 0.65em, project.name)
+      #par(spacing: 0.65em, upper(project.name))
 
       #doc-title
 
@@ -240,6 +232,7 @@
     ]
 
     page(
+      paper: "a4",
       header: none,
       footer: none,
       margin: (left: 20mm, right: 10mm, top: 20mm, bottom: 15mm),
@@ -259,31 +252,37 @@
   let list-registration-changes = {
     let list-name = [
       #set text(size: 14pt, weight: "bold")
-      #set par(spacing: 2em, first-line-indent: 0pt)
+      #set par(spacing: 1.5em, first-line-indent: 0pt)
       ЛИСТ РЕГИСТРАЦИИ ИЗМЕНЕНИЙ
     ]
 
-    let changes-table = figure(
+    let changes-table = {
+      set text(size: 10pt)
+      set par(first-line-indent: 0pt, justify: false, leading: 0.45em, spacing: 0.45em)
       table(
         columns: (10mm,) + (15mm,) * 4 + (20mm,) * 2 + (auto,) + (auto,) * 2,
         rows: (auto,) * 3 + (9.5mm,) * 21,
+        stroke: 0.5pt + black,
+        inset: 3pt,
+        align: center + horizon,
 
-        table.cell(colspan: 10, align: horizon, [Лист регистрации изменений]),
-        table.cell(colspan: 5, align: horizon, [Номера листов (страниц)]),
-        table.cell(rowspan: 2, align: horizon, [Всего листов (страниц в докум.)]),
-        table.cell(rowspan: 2, align: horizon, [№ документа]),
-        table.cell(rowspan: 2, align: horizon, [Входящий № сопроводительного докум. и дата]),
-        table.cell(rowspan: 2, align: horizon, [Подп.]),
-        table.cell(rowspan: 2, align: horizon, [Дата]),
-        table.cell(align: horizon, rotate(-90deg, reflow: true)[Изм.]),
-        table.cell(align: horizon, rotate(-90deg, reflow: true)[Изменённых]),
-        table.cell(align: horizon, rotate(-90deg, reflow: true)[Заменённых]),
-        table.cell(align: horizon, rotate(-90deg, reflow: true)[Новых]),
-        table.cell(align: horizon, rotate(-90deg, reflow: true)[Аннулированных]),
-      ),
-    )
+        table.cell(colspan: 10, align: center + horizon, [Лист регистрации изменений]),
+        table.cell(colspan: 5, align: center + horizon, [Номера листов (страниц)]),
+        table.cell(rowspan: 2, align: center + horizon, [Всего листов (страниц в докум.)]),
+        table.cell(rowspan: 2, align: center + horizon, [№ документа]),
+        table.cell(rowspan: 2, align: center + horizon, [Входящий № сопроводительного докум. и дата]),
+        table.cell(rowspan: 2, align: center + horizon, [Подп.]),
+        table.cell(rowspan: 2, align: center + horizon, [Дата]),
+        table.cell(align: center + horizon, rotate(-90deg, reflow: true)[Изм.]),
+        table.cell(align: center + horizon, rotate(-90deg, reflow: true)[Изменённых]),
+        table.cell(align: center + horizon, rotate(-90deg, reflow: true)[Заменённых]),
+        table.cell(align: center + horizon, rotate(-90deg, reflow: true)[Новых]),
+        table.cell(align: center + horizon, rotate(-90deg, reflow: true)[Аннулированных]),
+      )
+    }
 
     page(
+      paper: "a4",
       header: none,
       footer: none,
       margin: (left: 20mm, right: 10mm, top: 20mm, bottom: 15mm),
@@ -303,32 +302,40 @@
 
     {
       set align(center)
-      set text(weight: "bold")
-      [СОДЕРЖАНИЕ]
+      set text(weight: "bold", size: 12pt)
+      set par(first-line-indent: 0pt)
+      block(width: 100%, below: 0.9em)[СОДЕРЖАНИЕ]
     }
 
-    outline(
-      title: none,
-      indent: 5mm,
-    )
+    {
+      set par(first-line-indent: 0pt, justify: false, leading: 0.38em, spacing: 0.3em)
+      outline(
+        title: none,
+        indent: 5mm,
+        depth: 3,
+      )
+    }
   }
 
   let normal-pages = {
     set page(
+      paper: "a4",
       margin: (top: 25mm, left: 20mm, right: 10mm, bottom: 47mm),
       header: [
         #set align(center)
-        #set text(weight: "bold")
-        #context counter(page).display()
-
-        #doc-code
+        #set text(weight: "bold", size: 12pt)
+        #set par(first-line-indent: 0pt, leading: 0.45em, spacing: 0.45em)
+        #context counter(page).display() \ #doc-code
       ],
       footer: [
         #set text(size: 10pt)
+        #set par(first-line-indent: 0pt, justify: false, leading: 0.45em, spacing: 0.45em)
         #table(
           columns: (2fr, 1fr, 1fr, 1fr, 1fr),
-          align: center,
+          align: center + horizon,
           rows: 7mm,
+          stroke: 0.5pt + black,
+          inset: 2pt,
 
           [], [], [], [], [],
           [Изм.], [Лист], [№ докум.], [Подп.], [Дата],
@@ -339,56 +346,93 @@
     )
 
     set par(
-      first-line-indent: (amount: 2em, all: true),
+      first-line-indent: (amount: 1.25cm, all: true),
       justify: true,
-      spacing: 0.65em,
-      leading: 0.65em,
+      leading: 0.95em,
+      spacing: 0.95em,
     )
 
-    set list(
-      indent: 2em,
-      spacing: 0.65em,
-      marker: "—",
-    )
+    // ГОСТ 19.105-78 / 2.105: перечисления начинаются с абзацного отступа 1,25 см,
+    // последующие строки переносятся к левому полю страницы.
+    show list: it => {
+      for item in it.children {
+        par[—\u{00A0}#item.body]
+      }
+    }
 
-    set enum(
-      indent: 2em,
-      spacing: 0.65em,
-    )
+    show enum: it => {
+      let start = if it.start == auto { 1 } else { it.start }
+      for (i, item) in it.children.enumerate() {
+        let num = if item.number != auto { item.number } else { start + i }
+        par[#box[#num.]\u{00A0}#item.body]
+      }
+    }
 
     set heading(numbering: "1.")
 
     show heading.where(level: 1): h => {
       set align(center)
       set text(weight: "bold", size: 12pt)
-      set par(first-line-indent: 0pt)
+      set par(first-line-indent: 0pt, justify: false, leading: 0.9em)
 
       pagebreak(weak: true)
-      if h.numbering != none [
-        #counter(heading).display(h.numbering) #h.body
-      ] else [
-        #h.body
+      block(width: 100%, below: 1.2em, sticky: true)[
+        #if h.numbering != none [
+          #counter(heading).display(h.numbering) #h.body
+        ] else [
+          #h.body
+        ]
       ]
     }
 
-    show heading.where(level: 2): h => {
+    show heading.where(level: 2): it => {
       set text(weight: "bold", size: 12pt)
-      set par(first-line-indent: 0pt)
+      set par(first-line-indent: 0pt, justify: false, leading: 0.9em)
 
-      v(0.5em)
-      block(inset: (left: 1em), sticky: true)[#counter(heading).display() #h.body]
+      block(width: 100%, above: 1.4em, below: 0.75em, sticky: true)[
+        #h(1.25cm)#counter(heading).display() #it.body
+      ]
     }
 
-    show heading.where(level: 3): h => {
+    show heading.where(level: 3): it => {
       set text(weight: "bold", size: 12pt)
-      set par(first-line-indent: 0pt)
+      set par(first-line-indent: 0pt, justify: false, leading: 0.9em)
 
-      v(0.35em)
-      block(inset: (left: 2em), sticky: true)[#counter(heading).display() #h.body]
+      block(width: 100%, above: 1.15em, below: 0.65em, sticky: true)[
+        #h(1.25cm)#counter(heading).display() #it.body
+      ]
+    }
+
+    show heading.where(level: 4): it => {
+      set text(weight: "bold", size: 12pt)
+      set par(first-line-indent: 0pt, justify: false, leading: 0.9em)
+
+      block(width: 100%, above: 1em, below: 0.55em, sticky: true)[
+        #h(1.25cm)#counter(heading).display() #it.body
+      ]
+    }
+
+    show table: set par(first-line-indent: 0pt, justify: false, leading: 0.55em, spacing: 0.45em)
+    show table: set text(size: 10.5pt)
+    set table(stroke: 0.5pt + black, inset: (x: 5pt, y: 4.5pt))
+    set table.cell(breakable: false)
+
+    show figure.where(kind: table): set block(breakable: true)
+    show figure.where(kind: table): set figure(supplement: [Таблица])
+    show figure.where(kind: table): set figure.caption(position: top, separator: [ — ])
+    show figure.caption.where(kind: table): it => {
+      set align(left)
+      set par(first-line-indent: 0pt, justify: false, leading: 0.85em)
+      block(width: 100%, above: 1em, below: 0.5em, sticky: true, it)
     }
 
     pagebreak(weak: true)
-    align(center, text(weight: "bold", size: 12pt, [АННОТАЦИЯ]))
+    {
+      set align(center)
+      set text(weight: "bold", size: 12pt)
+      set par(first-line-indent: 0pt)
+      block(width: 100%, below: 1.2em)[АННОТАЦИЯ]
+    }
     document-annotation(id)
 
     outline-block
@@ -401,6 +445,8 @@
     size: 12pt,
     font: "Times New Roman",
   )
+  // ГОСТ 19.106-78: единая гарнитура шрифта по всему документу (без переключения на моноширинный)
+  show raw: it => text(font: "Times New Roman", it.text)
 
   if doc-mode == "title" {
     approval-page
@@ -414,4 +460,79 @@
     normal-pages
     list-registration-changes
   }
+}
+
+// Вспомогательный шаблон для не-ЕСПД документов к ЗТ (Промежуточный отчёт, Модель угроз)
+#let render-hse-doc(title: "", subtitle: "", body) = {
+  set page(
+    paper: "a4",
+    margin: (top: 20mm, bottom: 20mm, left: 25mm, right: 15mm),
+    numbering: "1",
+    number-align: right,
+  )
+  set text(lang: "ru", size: 12pt, font: "Times New Roman")
+  show raw: it => text(font: "Times New Roman", it.text)
+  set par(
+    first-line-indent: (amount: 1.25cm, all: true),
+    justify: true,
+    leading: 0.85em,
+    spacing: 0.85em,
+  )
+
+  show list: it => {
+    for item in it.children {
+      par[—\u{00A0}#item.body]
+    }
+  }
+
+  show enum: it => {
+    let start = if it.start == auto { 1 } else { it.start }
+    for (i, item) in it.children.enumerate() {
+      let num = if item.number != auto { item.number } else { start + i }
+      par[#box[#num.]\u{00A0}#item.body]
+    }
+  }
+
+  show table: set par(first-line-indent: 0pt, justify: false, leading: 0.5em, spacing: 0.4em)
+  show table: set text(size: 10pt)
+  set table(stroke: 0.5pt + black, inset: (x: 4.5pt, y: 4pt))
+  set table.cell(breakable: false)
+  show figure.where(kind: table): set block(breakable: true)
+
+  show heading.where(level: 1): h => {
+    set text(size: 13pt, weight: "bold")
+    set par(first-line-indent: 0pt, justify: false, leading: 0.85em)
+    block(width: 100%, above: 1.2em, below: 0.65em, sticky: true)[#h.body]
+  }
+  show heading.where(level: 2): h => {
+    set text(size: 12pt, weight: "bold")
+    set par(first-line-indent: 0pt, justify: false, leading: 0.85em)
+    block(width: 100%, above: 1em, below: 0.55em, sticky: true)[#h.body]
+  }
+  show heading.where(level: 3): h => {
+    set text(size: 12pt, weight: "bold")
+    set par(first-line-indent: 0pt, justify: false, leading: 0.85em)
+    block(width: 100%, above: 0.8em, below: 0.45em, sticky: true)[#h.body]
+  }
+
+  align(center)[
+    #set par(first-line-indent: 0pt, justify: false, spacing: 0.45em, leading: 0.55em)
+    #text(size: 11pt, weight: "bold")[
+      НИУ ВШЭ · #organization.faculty · #organization.program
+    ]
+    #v(0.7em)
+    #text(size: 14pt, weight: "bold")[#title]
+    #if subtitle != "" [
+      \ #v(0.2em) #text(size: 11.5pt, style: "italic")[#subtitle]
+    ]
+    #v(0.5em)
+    #text(size: 10.5pt)[
+      Проект: «#project.name» (#project-short-name()) \
+      Исполнитель: #student.full_name (#student.group) · Руководитель: #supervisor.name · #doc-year
+    ]
+    #v(0.5em)
+    #line(length: 100%, stroke: 0.6pt)
+  ]
+
+  body
 }
