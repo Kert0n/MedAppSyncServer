@@ -1,9 +1,9 @@
 TYPST ?= typst
 BUILD_DIR := build
 
-.PHONY: all tz tz-title tz-body threat-model report-zt watch-tz clean
+.PHONY: all tz tz-title tz-body threat-model economics report-zt watch-tz clean
 
-all: tz threat-model report-zt
+all: tz threat-model economics report-zt
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -19,6 +19,9 @@ tz-body: $(BUILD_DIR)
 
 threat-model: $(BUILD_DIR)
 	$(TYPST) compile --root . threat-model/main.typ $(BUILD_DIR)/threat-model.pdf
+
+economics: $(BUILD_DIR)
+	$(TYPST) compile --root . economics/main.typ $(BUILD_DIR)/economics.pdf
 
 report-zt: $(BUILD_DIR)
 	$(TYPST) compile --root . report-zt/main.typ $(BUILD_DIR)/report-zt.pdf
