@@ -8,6 +8,7 @@
 
 #let doc-year = config.at("year", default: datetime.today().year())
 #let doc-mode = sys.inputs.at("mode", default: "full")
+#let doc-font = sys.inputs.at("font", default: "Times New Roman")
 
 #let project-name() = project.name
 #let project-name-english() = project.english_name
@@ -443,10 +444,10 @@
   set text(
     lang: "ru",
     size: 12pt,
-    font: "Times New Roman",
+    font: doc-font,
   )
   // ГОСТ 19.106-78: единая гарнитура шрифта по всему документу (без переключения на моноширинный)
-  show raw: it => text(font: "Times New Roman", it.text)
+  show raw: it => text(font: doc-font, it.text)
 
   if doc-mode == "title" {
     approval-page
@@ -470,8 +471,8 @@
     numbering: "1",
     number-align: right,
   )
-  set text(lang: "ru", size: 12pt, font: "Times New Roman")
-  show raw: it => text(font: "Times New Roman", it.text)
+  set text(lang: "ru", size: 12pt, font: doc-font)
+  show raw: it => text(font: doc-font, it.text)
   set par(
     first-line-indent: (amount: 1.25cm, all: true),
     justify: true,

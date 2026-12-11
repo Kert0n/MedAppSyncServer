@@ -1,0 +1,83 @@
+name: Build Docs PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install metric-compatible serif font (Liberation Serif)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-liberation
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: latest
+
+      - name: Compile Typst documents to PDF
+        run: |
+          make -C docs all tz-title tz-body FONT="Liberation Serif"
+          ls -lh docs/build/
+
+      - name: Upload PDF workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-pdfs
+          path: docs/build/*.pdf
+          retention-days: 90
+
+      - name: Publish PDFs to docs-latest release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="docs-latest"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          TITLE="Документация проекта (актуальная сборка)"
+          NOTES="Автоматическая сборка PDF из коммита \`${SHORT_SHA}\` ветки \`main\`.
+
+          - \`tz.pdf\` — Техническое задание (ГОСТ 19.201-78)
+          - \`threat-model.pdf\` — Модель угроз и обоснование схемы защиты
+          - \`report-zt.pdf\` — Промежуточный отчёт к ЗТ"
+
+          git tag -f "$TAG" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$TAG"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            gh release upload "$TAG" \
+              docs/build/tz.pdf \
+              docs/build/threat-model.pdf \
+              docs/build/report-zt.pdf \
+              --clobber
+          else
+            gh release create "$TAG" \
+              docs/build/tz.pdf \
+              docs/build/threat-model.pdf \
+              docs/build/report-zt.pdf \
+              --title "$TITLE" \
+              --notes "$NOTES"
+          fi
